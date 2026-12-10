@@ -1,3 +1,4 @@
+
 name: Compilar Java MVC
 on: [push]
 jobs:
@@ -12,4 +13,5 @@ jobs:
       - name: Compilar proyecto SERNA TICKETS
         run: |
           mkdir -p bin
-          javac -encoding UTF-8 -d bin src/modelo/*.java src/vista/*.java src/controlador/*.java src/Main/*.java
+          find src -name "*.java" > sources.txt
+          javac -encoding UTF-8 -d bin @sources.txt
